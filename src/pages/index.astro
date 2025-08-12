@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
 import Services from '../components/Services.astro';
+import EventTypes from '../components/EventTypes.astro';
 import WhyChooseUs from '../components/WhyChooseUs.astro';
 import Testimonials from '../components/Testimonials.astro';
 import Contact from '../components/Contact.astro';
@@ -10,14 +11,15 @@ import Footer from '../components/Footer.astro';
 ---
 
 <Layout 
-  title="REIP - Servicios de Ambulancias en Pereira | Emergencias Médicas 24/7"
-  description="REIP ofrece servicios de ambulancias y emergencias médicas 24/7 en Pereira, Colombia. Personal certificado, respuesta rápida y equipos de última tecnología."
-  keywords="ambulancias Pereira, emergencias médicas Colombia, traslados médicos, ambulancia básica Pereira, ambulancia avanzada, servicios médicos Risaralda"
+  title="REIP - Cobertura Médica para Eventos en Pereira | Especialistas en Eventos"
+  description="REIP es líder en cobertura médica para eventos en Pereira y el Eje Cafetero. Especialistas en eventos deportivos, festivales, corporativos y sociales. Personal certificado y equipos especializados."
+  keywords="cobertura médica eventos Pereira, eventos deportivos Pereira, festivales médicos Colombia, eventos corporativos ambulancias, cobertura médica festivales, ambulancias eventos Risaralda"
 >
   <Header />
   <main>
     <Hero />
     <Services />
+    <EventTypes />
     <WhyChooseUs />
     <Testimonials />
     <Contact />
@@ -59,5 +61,26 @@ import Footer from '../components/Footer.astro';
 
   ::-webkit-scrollbar-thumb:hover {
     background: #1d4ed8;
+  }
+
+  /* Enhanced text contrast for hero section */
+  .hero-text-shadow {
+    text-shadow: 
+      3px 3px 6px rgba(0,0,0,0.9), 
+      0 0 12px rgba(0,0,0,0.8),
+      0 0 20px rgba(0,0,0,0.6);
+  }
+
+  .hero-subtitle-shadow {
+    text-shadow: 
+      2px 2px 4px rgba(0,0,0,0.9), 
+      0 0 8px rgba(0,0,0,0.7),
+      0 0 16px rgba(0,0,0,0.5);
+  }
+
+  .hero-stats-shadow {
+    text-shadow: 
+      2px 2px 4px rgba(0,0,0,0.9), 
+      0 0 8px rgba(0,0,0,0.7);
   }
 </style>

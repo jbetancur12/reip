@@ -9,7 +9,7 @@ export interface Props {
 
 const { 
   title, 
-  description = "REIP - Respuesta Emergencia Inmediata Pereira. Servicios de ambulancias en Pereira, Colombia. Atención médica de emergencia 24/7 con personal altamente capacitado.",
+  description = "REIP - Respuesta Emergencia Inmediata Pereira. Líderes en cobertura médica para eventos en Pereira y el Eje Cafetero. Especialistas en eventos deportivos, festivales, corporativos y sociales con personal certificado.",
   keywords = "ambulancias Pereira, servicios médicos emergencia, traslados médicos, ambulancia básica, ambulancia avanzada, emergencias médicas Colombia",
   image = "/og-image.jpg",
   noindex = false 
@@ -85,14 +85,22 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
       },
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
-        "name": "Servicios de Ambulancias",
+        "name": "Servicios Médicos y Cobertura de Eventos",
         "itemListElement": [
           {
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
-              "name": "Ambulancia Básica",
-              "description": "Traslado básico con personal técnico capacitado"
+              "name": "Cobertura Médica para Eventos",
+              "description": "Cobertura médica especializada para eventos deportivos, festivales, corporativos y sociales"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Traslados Especializados",
+              "description": "Traslados locales y foráneos con ambulancias equipadas"
             }
           },
           {
@@ -101,6 +109,14 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
               "@type": "Service",
               "name": "Ambulancia Avanzada",
               "description": "Unidad de cuidados intensivos móvil con médico"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Ambulancia Básica",
+              "description": "Traslado básico con personal técnico capacitado"
             }
           }
         ]
