@@ -1,4 +1,5 @@
 import { defineConfig } from 'astro/config';
+import cloudflare from '@astrojs/cloudflare';
 import tailwind from '@astrojs/tailwind';
 import sitemap from '@astrojs/sitemap';
 
@@ -9,6 +10,7 @@ export default defineConfig({
     sitemap()
   ],
   output: 'static',
+  adapter: cloudflare(),
   build: {
     inlineStylesheets: 'auto'
   }
