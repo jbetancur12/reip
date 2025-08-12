@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://reip-ambulancias.com/sitemap-index.xml
+
+# Disallow sensitive areas (if any)
+Disallow: /admin/
+Disallow: /private/

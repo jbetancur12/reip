@@ -1,0 +1,129 @@
+---
+const reasons = [
+  {
+    icon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+    </svg>`,
+    title: "Respuesta Inmediata",
+    description: "Tiempo promedio de respuesta de 8-12 minutos en el área metropolitana de Pereira."
+  },
+  {
+    icon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+    </svg>`,
+    title: "Personal Certificado",
+    description: "Equipo médico con certificaciones vigentes y entrenamiento continuo en emergencias."
+  },
+  {
+    icon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+    </svg>`,
+    title: "Tecnología Avanzada",
+    description: "Ambulancias equipadas con la última tecnología médica y sistemas de comunicación."
+  },
+  {
+    icon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+    </svg>`,
+    title: "Cobertura Regional",
+    description: "Servicio en Pereira y más de 50 municipios del Eje Cafetero y Valle del Cauca."
+  },
+  {
+    icon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+    </svg>`,
+    title: "Documentación Legal",
+    description: "Todos nuestros servicios incluyen documentación completa y respaldo legal necesario."
+  },
+  {
+    icon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+    </svg>`,
+    title: "Respuesta Rápida",
+    description: "Sistema de despacho optimizado y flotilla estratégicamente ubicada en la ciudad."
+  }
+];
+---
+
+<section id="nosotros" class="py-20 bg-white">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Section Header -->
+    <div class="text-center mb-16">
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
+        ¿Por Qué Elegir REIP?
+      </h2>
+      <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+        Somos líderes en servicios de emergencia médica en Pereira, con más de 15 años 
+        de experiencia salvando vidas y brindando atención de calidad.
+      </p>
+    </div>
+
+    <!-- Stats Section -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-16">
+      <div class="text-center p-6 bg-primary-50 rounded-xl">
+        <div class="text-4xl font-bold text-primary-800 mb-2">15+</div>
+        <div class="text-gray-700 font-medium">Años de Experiencia</div>
+      </div>
+      <div class="text-center p-6 bg-medical-50 rounded-xl">
+        <div class="text-4xl font-bold text-medical-800 mb-2">5000+</div>
+        <div class="text-gray-700 font-medium">Pacientes Atendidos</div>
+      </div>
+      <div class="text-center p-6 bg-emergency-50 rounded-xl">
+        <div class="text-4xl font-bold text-emergency-800 mb-2">98%</div>
+        <div class="text-gray-700 font-medium">Satisfacción Cliente</div>
+      </div>
+      <div class="text-center p-6 bg-green-50 rounded-xl">
+        <div class="text-4xl font-bold text-green-800 mb-2">24/7</div>
+        <div class="text-gray-700 font-medium">Disponibilidad</div>
+      </div>
+    </div>
+
+    <!-- Reasons Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {reasons.map((reason, index) => (
+        <div 
+          class="group p-6 bg-white border border-gray-200 rounded-xl hover:border-primary-300 hover:shadow-lg transition-all duration-300"
+          style={`animation: slideUp 0.6s ease-out ${index * 0.1}s both`}
+        >
+          <div class="w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center mb-4 text-primary-800 group-hover:bg-primary-800 group-hover:text-white transition-all duration-300">
+            <Fragment set:html={reason.icon} />
+          </div>
+          
+          <h3 class="text-lg font-bold text-gray-900 mb-3">
+            {reason.title}
+          </h3>
+          
+          <p class="text-gray-600 leading-relaxed">
+            {reason.description}
+          </p>
+        </div>
+      ))}
+    </div>
+
+    <!-- Certifications -->
+    <div class="mt-16 text-center">
+      <h3 class="text-2xl font-bold text-gray-900 mb-8">Certificaciones y Licencias</h3>
+      <div class="flex flex-wrap justify-center items-center gap-8 opacity-60">
+        <div class="flex items-center space-x-2">
+          <svg class="w-8 h-8 text-primary-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+          <span class="font-medium text-gray-700">Ministerio de Salud</span>
+        </div>
+        <div class="flex items-center space-x-2">
+          <svg class="w-8 h-8 text-primary-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+          <span class="font-medium text-gray-700">Secretaría de Tránsito</span>
+        </div>
+        <div class="flex items-center space-x-2">
+          <svg class="w-8 h-8 text-primary-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+          <span class="font-medium text-gray-700">ISO 9001:2015</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

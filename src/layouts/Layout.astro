@@ -1,0 +1,119 @@
+---
+export interface Props {
+  title: string;
+  description?: string;
+  keywords?: string;
+  image?: string;
+  noindex?: boolean;
+}
+
+const { 
+  title, 
+  description = "REIP - Respuesta Emergencia Inmediata Pereira. Servicios de ambulancias en Pereira, Colombia. Atención médica de emergencia 24/7 con personal altamente capacitado.",
+  keywords = "ambulancias Pereira, servicios médicos emergencia, traslados médicos, ambulancia básica, ambulancia avanzada, emergencias médicas Colombia",
+  image = "/og-image.jpg",
+  noindex = false 
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    
+    <!-- SEO Meta Tags -->
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content={keywords} />
+    <link rel="canonical" href={canonicalURL} />
+    
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={Astro.url} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(image, Astro.url)} />
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:site_name" content="REIP Ambulancias" />
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content={Astro.url} />
+    <meta property="twitter:title" content={title} />
+    <meta property="twitter:description" content={description} />
+    <meta property="twitter:image" content={new URL(image, Astro.url)} />
+    
+    <!-- Schema.org Markup -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "MedicalBusiness",
+      "name": "REIP - Respuesta Emergencia Inmediata Pereira",
+      "description": "Servicios de ambulancias y atención médica de emergencia en Pereira, Colombia",
+      "url": "https://reip-ambulancias.com",
+      "telephone": "+57-300-765-5387",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Diagonal 54 # 10-15 Local 1",
+        "addressLocality": "Pereira",
+        "addressRegion": "Risaralda",
+        "postalCode": "660001",
+        "addressCountry": "CO"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": "4.8133",
+        "longitude": "-75.6961"
+      },
+      "openingHours": "Mo-Su 00:00-23:59",
+      "priceRange": "$$",
+      "serviceArea": {
+        "@type": "GeoCircle",
+        "geoMidpoint": {
+          "@type": "GeoCoordinates",
+          "latitude": "4.8133",
+          "longitude": "-75.6961"
+        },
+        "geoRadius": "50000"
+      },
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Servicios de Ambulancias",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Ambulancia Básica",
+              "description": "Traslado básico con personal técnico capacitado"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Ambulancia Avanzada",
+              "description": "Unidad de cuidados intensivos móvil con médico"
+            }
+          }
+        ]
+      }
+    }
+    </script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  </head>
+  <body class="font-sans antialiased">
+    <slot />
+  </body>
+</html>

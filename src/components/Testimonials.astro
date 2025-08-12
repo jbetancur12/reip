@@ -1,0 +1,95 @@
+---
+const testimonials = [
+  {
+    name: "Dr. Carlos Mendoza",
+    position: "Director Médico - Hospital San Jorge",
+    avatar: "https://images.pexels.com/photos/5215024/pexels-photo-5215024.jpeg?auto=compress&cs=tinysrgb&w=400",
+    content: "REIP ha sido nuestro aliado estratégico durante años. Su profesionalismo y rapidez de respuesta han salvado innumerables vidas. Recomendamos completamente sus servicios.",
+    rating: 5
+  },
+  {
+    name: "María González",
+    position: "Familiar de Paciente",
+    avatar: "https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=400",
+    content: "Cuando mi padre tuvo el infarto, REIP llegó en menos de 10 minutos. El personal médico fue excepcional y el equipo de primera calidad. Eternamente agradecida.",
+    rating: 5
+  },
+  {
+    name: "Ing. Roberto Silva",
+    position: "Coordinador de Seguridad - Empresa Minera",
+    avatar: "https://images.pexels.com/photos/2182970/pexels-photo-2182970.jpeg?auto=compress&cs=tinysrgb&w=400",
+    content: "Para nuestros eventos corporativos siempre contratamos REIP. Su cobertura médica es impecable y nos da total tranquilidad durante nuestras operaciones.",
+    rating: 5
+  }
+];
+---
+
+<section id="testimonios" class="py-20 bg-primary-50">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Section Header -->
+    <div class="text-center mb-16">
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
+        Lo Que Dicen Nuestros Clientes
+      </h2>
+      <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+        La confianza de nuestros pacientes y aliados médicos es nuestro mayor respaldo. 
+        Estas son algunas de sus experiencias con REIP.
+      </p>
+    </div>
+
+    <!-- Testimonials Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {testimonials.map((testimonial, index) => (
+        <div 
+          class="bg-white rounded-xl shadow-lg p-8 relative group hover:shadow-xl transition-all duration-300"
+          style={`animation: slideUp 0.6s ease-out ${index * 0.2}s both`}
+        >
+          <!-- Quote Icon -->
+          <div class="absolute top-6 right-6 w-8 h-8 text-primary-200">
+            <svg fill="currentColor" viewBox="0 0 24 24">
+              <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h4v10h-10z"/>
+            </svg>
+          </div>
+
+          <!-- Stars -->
+          <div class="flex items-center mb-4">
+            {Array.from({ length: testimonial.rating }).map(() => (
+              <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+              </svg>
+            ))}
+          </div>
+
+          <!-- Content -->
+          <p class="text-gray-700 leading-relaxed mb-6 italic">
+            "{testimonial.content}"
+          </p>
+
+          <!-- Author -->
+          <div class="flex items-center">
+            <img 
+              src={testimonial.avatar} 
+              alt={testimonial.name}
+              class="w-12 h-12 rounded-full object-cover mr-4"
+              loading="lazy"
+            />
+            <div>
+              <div class="font-bold text-gray-900">{testimonial.name}</div>
+              <div class="text-sm text-gray-600">{testimonial.position}</div>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Trust Indicators -->
+    <div class="mt-16 text-center">
+      <div class="inline-flex items-center px-6 py-3 bg-white rounded-full shadow-md">
+        <svg class="w-5 h-5 text-green-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+        </svg>
+        <span class="text-gray-800 font-medium">Más de 5,000 pacientes atendidos con éxito</span>
+      </div>
+    </div>
+  </div>
+</section>
